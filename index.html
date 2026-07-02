@@ -68,6 +68,7 @@
       <div class="hero__actions reveal">
         <a href="#contact" class="btn btn--primary">Me contacter</a>
         <a href="#experiences" class="btn btn--ghost">Voir mon parcours</a>
+       <button class="btn btn--gold btn-download-cv">📄 Télécharger mon CV</button> 
       </div>
     </div>
     <div class="hero__visual reveal">
@@ -589,55 +590,16 @@
   </div>
 </footer>
 
-<script>
-// ── THEME TOGGLE ──────────────────────────────
-const toggle = document.getElementById('themeToggle');
-const html = document.documentElement;
-const icon = toggle.querySelector('.theme-toggle__icon');
-
-const saved = localStorage.getItem('theme') || 'light';
-html.setAttribute('data-theme', saved);
-icon.textContent = saved === 'dark' ? '☀️' : '🌙';
-
-toggle.addEventListener('click', () => {
-  const current = html.getAttribute('data-theme');
-  const next = current === 'dark' ? 'light' : 'dark';
-  html.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-  icon.textContent = next === 'dark' ? '☀️' : '🌙';
-});
-
-// ── MOBILE BURGER ─────────────────────────────
-const burger = document.getElementById('burger');
-const navLinks = document.getElementById('navLinks');
-burger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
-  burger.classList.toggle('active');
-});
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  burger.classList.remove('active');
-}));
-
-// ── STICKY NAV ────────────────────────────────
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// ── SCROLL REVEAL ─────────────────────────────
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-// ── FORM ─────────────────────────────────────
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const btn = this.querySelector('button[type=submit]');
-  btn.textContent = '✅ Message envoyé !';
-  btn.disabled = true;
-  setTimeout(() => { btn.textContent = 'Envoyer le message ✉️'; btn.disabled = false; this.reset(); }, 3000);
-});
-</script>
+<style>
+  .toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(20px); padding:0.9rem 1.75rem; border-radius:10px; font-size:0.9rem; font-weight:500; z-index:9999; opacity:0; transition:opacity 0.35s, transform 0.35s; box-shadow:0 8px 30px rgba(0,0,0,0.18); pointer-events:none; }
+  .toast--visible { opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast--success { background:#22c55e; color:#fff; }
+  .toast--error   { background:#ef4444; color:#fff; }
+  .toast--info    { background:#3b82f6; color:#fff; }
+  #btnTop { position:fixed; bottom:2rem; right:2rem; width:48px; height:48px; border-radius:50%; background:var(--primary); color:#fff; border:none; font-size:1.1rem; cursor:pointer; z-index:998; opacity:0; transition:opacity 0.3s, transform 0.3s; }
+  #btnTop.visible { opacity:1; }
+  #btnTop:hover { background:var(--accent); }
+</style>
 </body>
 </html>
+<script src="anim.js"></script>

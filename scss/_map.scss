@@ -1,0 +1,36 @@
+// ════════════════════════════════════════════
+// _map.scss — Variables globales du portfolio
+// Toutes les couleurs et tailles sont ici
+// ════════════════════════════════════════════
+
+// Couleurs principales
+$primary:     #1E3A5F;
+$primary-h:   #16304F;
+$accent:      #C09B5A;
+$accent-h:    #A8823E;
+$rose:        #7D2E3E;
+
+// Couleurs de fond
+$bg:          #F8F9FC;
+$bg-alt:      #EFF2F7;
+$surface:     #FFFFFF;
+
+// Couleurs de texte
+$text:        #111827;
+$text-2:      #4B5563;
+$text-3:      #9CA3AF;
+
+// Bordures et ombres
+$border:      rgba(0,0,0,0.08);
+$shadow-sm:   0 2px 8px rgba(0,0,0,0.06);
+$shadow-md:   0 8px 32px rgba(0,0,0,0.10);
+$shadow-lg:   0 20px 60px rgba(0,0,0,0.14);
+
+// Typographie
+$ff-display:  'Playfair Display', Georgia, serif;
+$ff-body:     'Plus Jakarta Sans', system-ui, sans-serif;
+
+// Tailles
+$radius:      12px;
+$radius-lg:   20px;
+$nav-h:       72px;

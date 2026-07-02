@@ -1,0 +1,15 @@
+{
+  "name": "mamitiana2",
+  "version": "1.0.0",
+  "main": "anim.js",
+ "scripts": {
+    "scss": "sass scss/style.scss style.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "sass": "^1.99.0"
+  }
+}

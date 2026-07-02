@@ -1,0 +1,114 @@
+@use 'map' as *;
+// ════════════════════════════════════════════
+// _buttons.scss — Styles de tous les boutons
+// ════════════════════════════════════════════
+// Bouton de base
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  font-family: $ff-body;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  text-decoration: none;
+
+  // Bouton principal — bleu foncé
+  &--primary {
+    background: $primary;
+    color: #fff;
+
+    &:hover {
+      background: $primary-h;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(30, 58, 95, 0.3);
+    }
+  }
+
+  // Bouton transparent avec bordure
+  &--ghost {
+    border-color: $border;
+    color: $text;
+    background: transparent;
+
+    &:hover {
+      border-color: $primary;
+      color: $primary;
+      transform: translateY(-2px);
+    }
+  }
+
+  // Bouton doré — télécharger CV
+  &--gold {
+    background: $accent;
+    color: #fff;
+    border-color: $accent;
+
+    &:hover {
+      background: $accent-h;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(192, 155, 90, 0.35);
+    }
+  }
+
+  // Bouton pleine largeur
+  &--full {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+// Bouton copier email
+.btn-copy-email {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid $border;
+  background: $bg-alt;
+  color: $text-2;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  transition: all 0.2s;
+  font-family: $ff-body;
+
+  &:hover {
+    background: $primary;
+    color: #fff;
+    border-color: $primary;
+  }
+}
+
+// Bouton retour en haut
+#btnTop {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: $primary;
+  color: #fff;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 998;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, background 0.2s;
+  box-shadow: $shadow-md;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &:hover {
+    background: $accent;
+  }
+}
